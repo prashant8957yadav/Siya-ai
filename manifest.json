@@ -1,0 +1,11 @@
+{
+  "name": "SIYA AI",
+  "short_name": "SIYA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#ff6fa5",
+  "lang": "hi",
+  "icons": []
+}
