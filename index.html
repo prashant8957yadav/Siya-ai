@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIYA AI</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6fa5">
 <style>
   body {
     margin: 0;
@@ -24,5 +26,10 @@
 <body>
   <h1>SIYA</h1>
   <p>नमस्ते! मैं सिया हूँ।</p>
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+  </script>
 </body>
 </html>
