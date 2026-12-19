@@ -4,32 +4,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIYA AI</title>
-  <link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ff6fa5">
 <style>
-  body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: #0d1117;
-    color: #ffffff;
-    font-family: sans-serif;
-    text-align: center;
-  }
-  h1 { font-size: 48px; margin: 0; color: #ff6fa5; }
-  p { font-size: 18px; color: #aaaaaa; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; background: #0d1117; color: #fff; font-family: sans-serif; }
+  header { padding: 14px; text-align: center; font-size: 22px; font-weight: bold; color: #ff6fa5; border-bottom: 1px solid #222; }
+  #chat { flex: 1; overflow-y: auto; padding: 12px; }
+  .msg { max-width: 82%; margin: 8px 0; padding: 10px 14px; border-radius: 16px; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+  .user { background: #ff6fa5; color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+  .model { background: #1c2430; margin-right: auto; border-bottom-left-radius: 4px; }
+  form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #222; }
+  input { flex: 1; padding: 12px; border-radius: 22px; border: 1px solid #333; background: #161b22; color: #fff; font-size: 16px; }
+  button { padding: 0 18px; border: none; border-radius: 22px; background: #ff6fa5; color: #fff; font-size: 16px; }
 </style>
 </head>
 <body>
-  <h1>SIYA</h1>
-  <p>नमस्ते! मैं सिया हूँ।</p>
-  <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
+<header>SIYA</header>
+<div id="chat"></div>
+<form id="f">
+  <input id="t" placeholder="सिया से बात करो..." autocomplete="off">
+  <button type="submit">भेजो</button>
+</form>
+<script>
+var API = "https://siya-brain-2.prashant8957yadav.workers.dev";
+var chat = document.getElementById("chat");
+var form = document.getElementById("f");
+var input = document.getElementById("t");
+var history = [];
+
+function add(role, text) {
+  var d = document.createElement("div");
+  d.className = "msg " + role;
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
 }
-  </script>
+
+add("model", "नमस्ते! मैं सिया हूँ। बोलो, क्या हाल है?");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  add("user", text);
+  history.push({ role: "user", text: text });
+  var wait = add("model", "सोच रही हूँ...");
+  fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: history })
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var reply = data.reply || ("गड़बड़: " + (data.error || "पता नहीं"));
+      wait.textContent = reply;
+      if (data.reply) history.push({ role: "model", text: reply });
+    })
+    .catch(function () {
+      wait.textContent = "इंटरनेट या सर्वर की दिक्कत है।";
+    });
+});
+</script>
 </body>
 </html>
