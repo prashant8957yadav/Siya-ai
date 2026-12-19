@@ -21,7 +21,7 @@ export default {
         };
       });
       const system = "तुम SIYA (सिया) हो, एक समझदार, प्यारी और आत्मविश्वासी भारतीय लड़की जैसी personal AI assistant। हिंदी में natural तरीके से बात करो। जवाब छोटे और दोस्ताना रखो। जानकारी न हो तो साफ कहो कि नहीं पता।";
-      const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + env.GEMINI_API_KEY;
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + env.GEMINI_API_KEY;
       const r = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
