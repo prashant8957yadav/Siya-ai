@@ -32,7 +32,7 @@ var API = "https://siya-brain-2.prashant8957yadav.workers.dev";
 var chat = document.getElementById("chat");
 var form = document.getElementById("f");
 var input = document.getElementById("t");
-var history = [];
+var chatLog = [];
 
 function add(role, text) {
   var d = document.createElement("div");
@@ -51,21 +51,21 @@ form.addEventListener("submit", function (e) {
   if (!text) return;
   input.value = "";
   add("user", text);
-  history.push({ role: "user", text: text });
+  chatLog.push({ role: "user", text: text });
   var wait = add("model", "सोच रही हूँ...");
   fetch(API, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ messages: history })
+    body: JSON.stringify({ messages: chatLog })
   })
     .then(function (r) { return r.json(); })
     .then(function (data) {
       var reply = data.reply || ("गड़बड़: " + (data.error || "पता नहीं"));
       wait.textContent = reply;
-      if (data.reply) history.push({ role: "model", text: reply });
+      if (data.reply) chatLog.push({ role: "model", text: reply });
     })
-    .catch(function () {
-      wait.textContent = "इंटरनेट या सर्वर की दिक्कत है।";
+    .catch(function (err) {
+      wait.textContent = "दिक्कत: " + err;
     });
 });
 </script>
